@@ -1,0 +1,18 @@
+{
+  "name": "skills-factory",
+  "version": "1.0.0",
+  "description": "מפעל סקילים (Skills Factory) — מערכת גילוי, בדיקת אבטחה, דירוג והטמעת סקילים לפרויקטי Gravity",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/security.test.js tests/scanner.test.js tests/discovery.test.js tests/api.test.js",
+    "test:e2e": "node tests/e2e.spec.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}

@@ -1,0 +1,23 @@
+# Dependencies & build artifacts
+node_modules/
+npm-debug.log*
+*.log
+
+# Environment & local overrides
+.env
+.env.*
+!.env.example
+projects.local.json
+
+# Runtime SQLite database, backups & isolated staging targets
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/backups/
+data/staging-targets/
+data/MANDATORY_SKILLS.md
+
+# Local exports & IDE
+*_dump.md
+.DS_Store
+Thumbs.db

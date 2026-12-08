@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <title>מפעל סקילים — Skills Factory</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='2'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600&family=Noto+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="site-title">מפעל סקילים <span class="title-en"><bdi dir="ltr">Skills Factory</bdi></span></h1>
+          <p class="site-subtitle">סריקת פורטפוליו בקריאה בלבד, בדיקת אבטחה בסנדבוקס והטמעת סקילים מבוקרת</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="/api/export/portfolio/download" class="btn btn-secondary" download="SkillsFactory_Portfolio_Summary_dump.md">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>ייצוא דוח פורטפוליו</span>
+        </a>
+
+        <button id="themeToggleBtn" type="button" class="btn btn-ghost" aria-label="החלפת ערכת צבעים">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="themeLabel">מצב תצוגה</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="kpi-strip" aria-label="מדדי פורטפוליו מרכזיים">
+      <article class="kpi-card">
+        <span class="kpi-label">מערכות בפורטפוליו</span>
+        <strong id="kpiTotalProjects" class="kpi-value tabular">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">ציון משוקלל ממוצע</span>
+        <strong id="kpiAvgScore" class="kpi-value tabular">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">פרודקשן מול פיתוח</span>
+        <strong id="kpiStatusSplit" class="kpi-value tabular">0 / 0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">סקילים שנבדקו בסנדבוקס</span>
+        <strong id="kpiEvaluatedSkills" class="kpi-value tabular">0</strong>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="discoveryHeading">
+      <div class="panel-header">
+        <div>
+          <h2 id="discoveryHeading" class="panel-title">גילוי ובדיקת סקילים בסנדבוקס</h2>
+          <p class="panel-desc">איתור דפוסי סקילים פתוחים ובדיקת הזרקת פרומפט, דליפת סודות ורישיון חופשי לפני הטמעה</p>
+        </div>
+        <div class="panel-controls">
+          <label class="visually-hidden" for="domainFilter">סינון תחום יעד</label>
+          <select id="domainFilter" class="select-control">
+            <option value="all">כל התחומים</option>
+            <option value="UI/UX">UI/UX</option>
+            <option value="Cyber/Security">Cyber/Security</option>
+            <option value="Code Quality">Code Quality</option>
+            <option value="Logic/QA">Logic/QA</option>
+            <option value="Performance">Performance</option>
+            <option value="Staging & Lifecycle">ניהול סטייג׳ינג ותהליכים</option>
+            <option value="Discovery & Tombstones">סריקה וסנכרון פרויקטים</option>
+          </select>
+          <button id="discoverSkillsBtn" type="button" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>חפש ובדוק סקילים חדשים</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="discoveryNotice" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <div id="skillsGrid" class="skills-grid">
+        <div class="empty-state">
+          יש ללחוץ על <strong>חפש ובדוק סקילים חדשים</strong> כדי להריץ את מנוע הגילוי והסנדבוקס האבטחתי.
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="portfolioHeading">
+      <div class="panel-header">
+        <div>
+          <h2 id="portfolioHeading" class="panel-title">מטריצת פורטפוליו <bdi dir="ltr">Gravity</bdi> ודירוג 4 עמודים</h2>
+          <p class="panel-desc">סריקת קריאה בלבד של פרויקטים מקומיים, חלוקת עמודי איכות, חוות דעת לשיפור וייצוא דוח <bdi dir="ltr">.md</bdi> נקי מסודות</p>
+        </div>
+        <div class="panel-controls">
+          <label class="visually-hidden" for="statusFilter">סינון לפי סטטוס</label>
+          <select id="statusFilter" class="select-control">
+            <option value="all">כל הסטטוסים</option>
+            <option value="פרודקשן">פרודקשן</option>
+            <option value="פיתוח">פיתוח</option>
+          </select>
+          <button id="checkExistingBtn" type="button" class="btn btn-secondary">בדוק פרויקטים קיימים</button>
+          <button id="fullResyncBtn" type="button" class="btn btn-secondary">סנכרון מלא / שחזור</button>
+          <button id="rescanPortfolioBtn" type="button" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            <span>סריקת פורטפוליו מחדש</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="portfolioCheckBanner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="portfolioHeading">
+        <table class="portfolio-table">
+          <thead>
+            <tr>
+              <th scope="col">מערכת ונתיב</th>
+              <th scope="col">סטטוס ורוויזיה</th>
+              <th scope="col">ציון משוקלל</th>
+              <th scope="col">4 עמודי איכות</th>
+              <th scope="col">חוות דעת לשיפור</th>
+              <th scope="col">פעולות</th>
+            </tr>
+          </thead>
+          <tbody id="portfolioBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="snapshotsHeading">
+      <div class="panel-header">
+        <div>
+          <h2 id="snapshotsHeading" class="panel-title">היסטוריית הטמעות ושחזור (<bdi dir="ltr">Snapshots &amp; Rollback</bdi>)</h2>
+          <p class="panel-desc">גיבויים אוטומטיים לפני הטמעה בסביבת הסטייג׳ינג המבודדת עם אפשרות שחזור מיידית</p>
+        </div>
+      </div>
+      <div id="snapshotsList" class="snapshots-list">
+        <div class="empty-state">טרם בוצעו הטמעות סקילים בסבב הנוכחי.</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="injectDialog" class="studio-dialog" closedby="any" aria-labelledby="injectDialogTitle">
+    <div class="dialog-header">
+      <h2 id="injectDialogTitle" class="dialog-title">תצוגה מקדימה והטמעת סקיל</h2>
+      <button id="closeDialogBtn" type="button" class="btn btn-ghost" aria-label="סגירת חלון">סגירה</button>
+    </div>
+    <div class="dialog-body">
+      <div class="form-row">
+        <label for="dialogTargetSelect" class="form-label">יעד ההטמעה (פרויקט או רוחבי)</label>
+        <select id="dialogTargetSelect" class="select-control full-width"></select>
+      </div>
+
+      <div class="form-row">
+        <label for="dialogSkillSelect" class="form-label">בחירת סקיל מתאים להטמעה</label>
+        <select id="dialogSkillSelect" class="select-control full-width"></select>
+      </div>
+
+      <div id="dialogConflictBox" class="status-banner" hidden></div>
+
+      <div id="dialogDeltaBox" class="delta-strip" hidden>
+        <span>פער ציון צפוי (<bdi dir="ltr">Re-Audit Delta</bdi>):</span>
+        <strong id="dialogDeltaValue" class="tabular mono"></strong>
+      </div>
+
+      <div class="diff-box">
+        <div class="diff-header">תצוגה מקדימה (<bdi dir="ltr">Dry-Run Diff</bdi>)</div>
+        <pre id="dialogDiffPre" class="diff-pre" dir="ltr"></pre>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button id="confirmInjectBtn" type="button" class="btn btn-primary">בצע הטמעה ובדוק</button>
+      <button id="cancelDialogBtn" type="button" class="btn btn-secondary">ביטול</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirmDeleteDialog" class="studio-dialog" closedby="any" aria-labelledby="confirmDeleteTitle">
+    <div class="dialog-header">
+      <h2 id="confirmDeleteTitle" class="dialog-title">אישור הסרה מהרשימה</h2>
+      <button id="closeDeleteDialogBtn" type="button" class="btn btn-ghost" aria-label="סגירת חלון">סגירה</button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmDeleteMessage" class="panel-desc"></p>
+    </div>
+    <div class="dialog-footer">
+      <button id="confirmDeleteBtn" type="button" class="btn btn-danger">אישור מחיקה</button>
+      <button id="cancelDeleteBtn" type="button" class="btn btn-secondary">ביטול</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
